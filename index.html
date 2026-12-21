@@ -4,10 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Last of Us</title>
+<meta name="theme-color" content="#080e09">
+<title>The Last of Us | Soundtrack</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -15,124 +18,224 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 25px 0;
+  overflow-x: hidden;
   font-family: Arial, sans-serif;
   color: white;
   background:
-    radial-gradient(ellipse at 50% 40%, #34402f 0%, transparent 55%),
-    linear-gradient(145deg, #080c09, #182019 55%, #050706);
-  overflow: hidden;
+    radial-gradient(ellipse at 50% 35%, #344b32 0%, transparent 48%),
+    linear-gradient(145deg, #050806, #17251a 50%, #050806);
 }
 
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -50px;
+  pointer-events: none;
   background: repeating-linear-gradient(
-    110deg,
+    105deg,
     transparent 0px,
-    transparent 8px,
-    #ffffff08 9px,
-    transparent 10px
+    transparent 9px,
+    #dce8d010 10px,
+    transparent 11px
   );
   animation: rain 0.7s linear infinite;
-  pointer-events: none;
 }
 
 @keyframes rain {
-  from { transform: translateY(-20px); }
-  to { transform: translateY(20px); }
+  from { transform: translateY(-30px); }
+  to { transform: translateY(30px); }
 }
 
 .container {
   position: relative;
+  z-index: 1;
   width: 88%;
-  max-width: 420px;
-  padding: 38px 24px;
+  max-width: 430px;
+  padding: 38px 23px;
   text-align: center;
-  background: #101710dc;
-  border: 1px solid #82907155;
-  border-radius: 18px;
-  box-shadow: 0 15px 60px #000b;
-  backdrop-filter: blur(8px);
+  background: rgba(9, 19, 11, 0.91);
+  border: 1px solid #87987966;
+  border-radius: 24px;
+  box-shadow: 0 20px 70px #000b;
+  backdrop-filter: blur(12px);
+}
+
+.fireflies {
+  margin-bottom: 15px;
+  color: #dce8cb;
+  text-shadow: 0 0 15px #a8c58a;
+}
+
+.fireflies svg {
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 0 8px #a8c58a66);
+}
+
+.fireflies-name {
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 6px;
 }
 
 .small {
   color: #a6b393;
-  letter-spacing: 5px;
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  white-space: nowrap;
 }
 
 h1 {
-  font-size: 35px;
+  font-size: clamp(34px, 9vw, 43px);
   line-height: 1.2;
-  margin: 18px 0 8px;
+  margin: 20px 0 8px;
   letter-spacing: 2px;
   text-shadow: 0 0 20px #a5b58a66;
 }
 
 .subtitle {
   color: #aeb5a6;
-  font-size: 13px;
-  margin-bottom: 30px;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.artist {
+  font-size: 18px;
+  margin-bottom: 25px;
 }
 
 button {
-  border: 1px solid #a8b796;
-  background: #687858;
+  border: 1px solid #c0d0a8;
+  background: #718260;
   color: white;
-  padding: 14px 35px;
-  border-radius: 30px;
+  padding: 15px 34px;
+  border-radius: 40px;
   font-size: 16px;
   cursor: pointer;
   transition: 0.3s;
 }
 
+button:active {
+  transform: scale(0.96);
+}
+
 button:hover {
-  background: #879875;
-  transform: scale(1.05);
+  background: #899b75;
+  box-shadow: 0 0 25px #a8c58a44;
+}
+
+.progress-area {
+  margin-top: 28px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #a8bd8e;
+  cursor: pointer;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  color: #aab49f;
+  font-size: 11px;
+  direction: ltr;
 }
 
 .note {
-  margin-top: 25px;
-  color: #87927e;
-  font-size: 11px;
-  letter-spacing: 2px;
+  margin-top: 30px;
+  color: #9aa68e;
+  font-size: 10px;
+  letter-spacing: 3px;
+  line-height: 2;
 }
 
 .footer {
   margin-top: 30px;
-  color: #687365;
+  color: #687765;
   font-size: 10px;
+  letter-spacing: 1px;
 }
+
 </style>
 </head>
 
 <body>
+
 <div class="container">
-  <div class="small">N O T H I N G  E L S E  M A T T E R S</div>
+
+  <div class="small">
+    NOTHING ELSE MATTERS
+  </div>
+
+  <div class="fireflies">
+    <svg width="75" height="65" viewBox="0 0 100 85" fill="none">
+      <g stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 35 L50 68 M50 43 L35 25 L15 20 L23 42 L43 51"/>
+        <path d="M50 43 L65 25 L85 20 L77 42 L57 51"/>
+        <path d="M50 35 L42 19 L50 8 L58 19 Z"/>
+        <path d="M50 68 L40 78 M50 68 L60 78"/>
+        <path d="M50 35 L45 29 M50 35 L55 29"/>
+      </g>
+    </svg>
+    <div class="fireflies-name">FIREFLIES</div>
+  </div>
 
   <h1>THE LAST<br>OF US</h1>
 
-  <div class="subtitle">Original Soundtrack</div>
+  <div class="subtitle">
+    Original Soundtrack
+  </div>
 
-  <p>Gustavo Santaolalla</p>
+  <div class="artist">
+    Gustavo Santaolalla
+  </div>
 
   <audio id="music" preload="metadata">
     <source src="Gustavo%20Santaolalla%20-%20The%20Last%20of%20Us%20-%20musicgeek.ir.mp3" type="audio/mpeg">
   </audio>
 
-  <button id="play" onclick="toggleMusic()">▶ پخش آهنگ</button>
+  <button id="playButton">
+    ▶ پخش آهنگ
+  </button>
 
-  <div class="note">WHEN YOU'RE LOST IN THE DARKNESS</div>
+  <div class="progress-area">
+    <input type="range" id="progress"
+           min="0" max="100" value="0">
 
-  <div class="footer">THE LAST OF US • MUSIC EXPERIENCE</div>
+    <div class="time">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+
+  <div class="note">
+    WHEN YOU'RE LOST IN THE DARKNESS
+  </div>
+
+  <div class="footer">
+    THE LAST OF US • MUSIC EXPERIENCE
+  </div>
+
 </div>
 
 <script>
 const music = document.getElementById("music");
-const button = document.getElementById("play");
+const button = document.getElementById("playButton");
+const progress = document.getElementById("progress");
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
 
-function toggleMusic() {
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const min = Math.floor(seconds / 60);
+  const sec = Math.floor(seconds % 60);
+  return min + ":" + String(sec).padStart(2, "0");
+}
+
+button.addEventListener("click", function() {
   if (music.paused) {
     music.play().then(() => {
       button.textContent = "❚❚ توقف آهنگ";
@@ -143,11 +246,38 @@ function toggleMusic() {
     music.pause();
     button.textContent = "▶ پخش آهنگ";
   }
-}
+});
 
-music.onended = () => {
+music.addEventListener("loadedmetadata", function() {
+  duration.textContent = formatTime(music.duration);
+});
+
+music.addEventListener("timeupdate", function() {
+  currentTime.textContent = formatTime(music.currentTime);
+
+  if (music.duration) {
+    progress.value = (music.currentTime / music.duration) * 100;
+  }
+});
+
+progress.addEventListener("input", function() {
+  if (music.duration) {
+    music.currentTime = (progress.value / 100) * music.duration;
+  }
+});
+
+music.addEventListener("ended", function() {
   button.textContent = "▶ پخش دوباره";
-};
+  progress.value = 0;
+});
+
+music.addEventListener("pause", function() {
+  if (!music.ended) {
+    button.textContent = "▶ پخش آهنگ";
+  }
+});
+
 </script>
+
 </body>
 </html>
