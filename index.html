@@ -1,60 +1,153 @@
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Last of Us</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-min-height:100vh;
-background:#10140f;
-color:#eee;
-font-family:Arial,sans-serif;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 40%, #34402f 0%, transparent 55%),
+    linear-gradient(145deg, #080c09, #182019 55%, #050706);
+  overflow: hidden;
 }
-.card{
-width:100%;
-max-width:420px;
-background:#22291f;
-border:1px solid #536047;
-border-radius:20px;
-padding:25px;
-text-align:center;
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    110deg,
+    transparent 0px,
+    transparent 8px,
+    #ffffff08 9px,
+    transparent 10px
+  );
+  animation: rain 0.7s linear infinite;
+  pointer-events: none;
 }
-h1{letter-spacing:3px;font-size:27px}
-p{color:#b6c0ad}
-.cover{
-width:100%;
-border-radius:12px;
-margin:20px 0;
+
+@keyframes rain {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(20px); }
 }
-iframe{
-width:100%;
-height:450px;
-border:0;
-border-radius:12px;
+
+.container {
+  position: relative;
+  width: 88%;
+  max-width: 420px;
+  padding: 38px 24px;
+  text-align: center;
+  background: #101710dc;
+  border: 1px solid #82907155;
+  border-radius: 18px;
+  box-shadow: 0 15px 60px #000b;
+  backdrop-filter: blur(8px);
 }
-.footer{font-size:12px;margin-top:20px}
+
+.small {
+  color: #a6b393;
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: 35px;
+  line-height: 1.2;
+  margin: 18px 0 8px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px #a5b58a66;
+}
+
+.subtitle {
+  color: #aeb5a6;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+button {
+  border: 1px solid #a8b796;
+  background: #687858;
+  color: white;
+  padding: 14px 35px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #879875;
+  transform: scale(1.05);
+}
+
+.note {
+  margin-top: 25px;
+  color: #87927e;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.footer {
+  margin-top: 30px;
+  color: #687365;
+  font-size: 10px;
+}
 </style>
 </head>
+
 <body>
-<div class="card">
-<h1>THE LAST OF US</h1>
-<p>ORIGINAL VIDEO GAME SOUNDTRACK</p>
-<img class="cover"
-src="https://images.unsplash.com/photo-1448375240586-882707db888f?w=700"
-alt="Forest">
-<p>Music by Gustavo Santaolalla</p>
-<audio controls preload="metadata" style="width:100%;margin-top:15px">
-  <source src="./Gustavo%20Santaolalla%20-%20The%20Last%20of%20Us%20-%20musicgeek.ir.mp3" type="audio/mpeg">
-</audio>
-<div class="footer">THE LAST OF US • MUSIC PLAYER</div>
+<div class="container">
+  <div class="small">N O T H I N G  E L S E  M A T T E R S</div>
+
+  <h1>THE LAST<br>OF US</h1>
+
+  <div class="subtitle">Original Soundtrack</div>
+
+  <p>Gustavo Santaolalla</p>
+
+  <audio id="music" preload="metadata">
+    <source src="Gustavo%20Santaolalla%20-%20The%20Last%20of%20Us%20-%20musicgeek.ir.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="play" onclick="toggleMusic()">▶ پخش آهنگ</button>
+
+  <div class="note">WHEN YOU'RE LOST IN THE DARKNESS</div>
+
+  <div class="footer">THE LAST OF US • MUSIC EXPERIENCE</div>
 </div>
+
+<script>
+const music = document.getElementById("music");
+const button = document.getElementById("play");
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "❚❚ توقف آهنگ";
+    }).catch(() => {
+      button.textContent = "خطا در پخش آهنگ";
+    });
+  } else {
+    music.pause();
+    button.textContent = "▶ پخش آهنگ";
+  }
+}
+
+music.onended = () => {
+  button.textContent = "▶ پخش دوباره";
+};
+</script>
 </body>
 </html>
